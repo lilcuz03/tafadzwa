@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./Header.module.css";
@@ -9,11 +10,13 @@ import styles from "./Header.module.css";
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/Projects", label: "Projects" },
+  { href: "/visuals", label: "Visuals" },
   { href: "/blog", label: "Blog" },
   // { href: "/Craft", label: "Craft" },
 ];
 
-const LOGO = "taachii".split("");
+// Swap to "/logo2.png" for the gradient mark
+const LOGO_SRC = "/logo.png";
 
 const isActive = (href: string, pathname: string) => {
   const p = pathname.toLowerCase();
@@ -160,22 +163,18 @@ export default function Header() {
           className={styles.logo}
           aria-label="taachii home"
         >
-          {LOGO.map((c, i) => (
-            <span
-              key={i}
-              className={styles.ch}
-              style={{ "--i": i } as React.CSSProperties}
-              aria-hidden="true"
-            >
-              {c}
-            </span>
-          ))}
+          <Image
+            src={LOGO_SRC}
+            alt=""
+            width={44}
+            height={44}
+            priority
+            className={styles.mark}
+          />
           <span
-            className={styles.dot}
+            className={styles.focus}
             aria-hidden="true"
-          >
-            .
-          </span>
+          />
         </Link>
 
         <nav

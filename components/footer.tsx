@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./Reveal";
 
@@ -8,8 +9,8 @@ const WHATSAPP = "https://wa.me/27813532248";
 const NAV = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/Projects" },
+  { label: "Visuals", href: "/visuals" },
   { label: "Blog", href: "/blog" },
-  { label: "Craft", href: "/Craft" },
   { label: "Services", href: "/#services" },
   { label: "About", href: "/#about" },
 ];
@@ -150,13 +151,20 @@ export default function Footer() {
             <div>
               <Link
                 href="/"
-                className="font-display text-[1.9rem] font-semibold tracking-[-0.05em]"
+                aria-label="taachii home"
+                className="inline-block"
               >
-                taachii<span style={{ color: "var(--orange)" }}>.</span>
+                <Image
+                  src="/logo.png"
+                  alt=""
+                  width={72}
+                  height={72}
+                  className="rounded-full"
+                />
               </Link>
               <p className="mt-4 max-w-[36ch] text-[.95rem] t-muted">
-                A Durban studio building mobile apps, web platforms and content
-                that ship fast and last.
+                A Durban studio for websites, mobile apps, photography and
+                video.
               </p>
             </div>
 
