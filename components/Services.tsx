@@ -1,6 +1,7 @@
 "use client";
 
 import Reveal from "./Reveal";
+import ServiceScene from "./ServiceScene";
 
 const icon = (children: React.ReactNode) => (
   <svg
@@ -84,6 +85,34 @@ const SERVICES = [
       </>,
     ),
   },
+  {
+    title: "Photography & video",
+    desc: "Weddings, portraits, functions and events, shot and edited in Durban. Stills and video that you will want to keep and share.",
+    tags: ["Weddings", "Portraits", "Events", "Video"],
+    href: "/visuals",
+    link: "See the visuals",
+    icon: icon(
+      <>
+        <path d="M3 8h4l2-3h6l2 3h4v11H3z" />
+        <circle
+          cx="12"
+          cy="13"
+          r="3.5"
+        />
+      </>,
+    ),
+  },
+  {
+    title: "Content & marketing",
+    desc: "Short videos, graphics and social content that show what your business does and give people a reason to get in touch.",
+    tags: ["Reels", "Social media", "Graphics", "Content"],
+    icon: icon(
+      <>
+        <path d="M3 10v4h4l9 5V5l-9 5H3z" />
+        <path d="M19 9a4 4 0 0 1 0 6" />
+      </>,
+    ),
+  },
 ];
 
 const Arrow = () => (
@@ -128,13 +157,13 @@ export default function Services() {
           </p>
           <h2 className="font-display text-[clamp(2.2rem,6vw,4.75rem)] font-semibold leading-none tracking-[-0.04em]">
             Everything you need to go from{" "}
-            <span className="grad-text">idea to launch.</span>
+            <span className="grad-text">idea to audience.</span>
           </h2>
         </Reveal>
         <Reveal delay={0.12}>
           <p className="max-w-md text-[clamp(1rem,1.5vw,1.15rem)] t-muted">
-            Web, mobile and the backend that powers them, handled end to end by
-            one partner so nothing gets lost between teams.
+            Websites and apps, plus the photos, video and content that bring
+            people to them, all from one partner.
           </p>
         </Reveal>
       </div>
@@ -150,6 +179,8 @@ export default function Services() {
               className="svc flex h-full flex-col gap-6 p-7 md:p-9"
               onMouseMove={onMove}
             >
+              <ServiceScene index={i} />
+
               <div className="flex items-start justify-between">
                 <span className="svc-icon">{s.icon}</span>
                 <span
@@ -179,10 +210,10 @@ export default function Services() {
               </ul>
 
               <a
-                href="#contact"
+                href={s.href ?? "#contact"}
                 className="svc-link relative mt-auto inline-flex w-fit items-center gap-2 pt-2 text-[.92rem] font-semibold"
               >
-                Discuss this service <Arrow />
+                {s.link ?? "Discuss this service"} <Arrow />
               </a>
             </article>
           </Reveal>

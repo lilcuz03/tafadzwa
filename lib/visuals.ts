@@ -1,4 +1,9 @@
-export const CATEGORIES = ["Weddings", "Portraits", "Events"] as const;
+export const CATEGORIES = [
+  "Weddings",
+  "Portraits",
+  "Events",
+  "Random",
+] as const;
 
 export type Shot = {
   category: (typeof CATEGORIES)[number];

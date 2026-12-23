@@ -1,0 +1,23 @@
+.scene { display: block; width: 100%; height: 150px; fill: none; stroke: color-mix(in srgb, var(--fg) 30%, transparent); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; opacity: 0.6; transition: opacity 0.3s, transform 0.4s; }
+:global(.svc:hover) .scene { opacity: 1; transform: scale(1.04); }
+.cool { fill: color-mix(in srgb, var(--cyan) 28%, transparent); stroke: var(--cyan); }
+.warm { fill: color-mix(in srgb, var(--orange) 35%, transparent); stroke: var(--orange); }
+.line { stroke: var(--orange); stroke-width: 2.5; }
+.pop, .lock { transform-box: fill-box; transform-origin: center; }
+.flow { stroke: var(--cyan); stroke-dasharray: 4 10; }
+
+/* play once when the card scrolls into view, loop on hover */
+:global(.reveal.in) .pop { animation: pop 0.8s both; }
+:global(.reveal.in) .slide { animation: slide 0.8s both; }
+:global(.reveal.in) .lock { animation: lock 1.1s both; }
+:global(.reveal.in) .flow { animation: flow 1.4s linear; }
+:global(.reveal.in) .drag { animation: drag 1.8s ease-in-out both; }
+:global(.reveal.in) .play { animation: play 2.4s linear; }
+:global(.svc:hover) :is(.pop, .slide, .lock, .flow, .drag, .play) { animation-iteration-count: infinite; animation-direction: alternate; }
+
+@keyframes pop { from { opacity: 0; transform: scale(0.6); } }
+@keyframes slide { from { opacity: 0; transform: translateX(60px); } }
+@keyframes lock { from { opacity: 0; transform: scale(1.35); } }
+@keyframes flow { to { stroke-dashoffset: -56; } }
+@keyframes drag { from { transform: translate(-90px, 24px); } }
+@keyframes play { to { transform: translateX(240px); } }

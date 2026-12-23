@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "taachii | Fullstack Web & Mobile Development";
+export const alt = "taachii | Web Development, Photography & Marketing";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -40,7 +40,7 @@ export default function OpenGraphImage() {
             letterSpacing: -4,
           }}
         >
-          Websites and apps built to stand out.
+          Websites, photos and content that stand out.
         </div>
         <div
           style={{
@@ -50,7 +50,7 @@ export default function OpenGraphImage() {
             color: "#a1a1aa",
           }}
         >
-          Next.js · React Native · Flutter · Durban, South Africa
+          Web & apps · Photography · Video · Marketing · Durban
         </div>
       </div>
     </div>,

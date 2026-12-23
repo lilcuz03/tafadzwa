@@ -16,9 +16,9 @@ const body = Geist({
   display: "swap",
 });
 
-const TITLE = "taachii | Fullstack Web & Mobile Development";
+const TITLE = "taachii | Web Development, Photography & Marketing";
 const DESCRIPTION =
-  "taachii builds fast, SEO-ready websites and cross-platform mobile apps with Next.js, React Native and Flutter. Based in Durban, South Africa, working with clients worldwide.";
+  "Websites, mobile apps, photography, video and marketing content by taachii. Based in Durban, South Africa, working with clients locally and remotely.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -32,8 +32,14 @@ export const metadata: Metadata = {
     "React Native developer",
     "Flutter developer",
     "mobile app developer Durban",
-    "web developer Zimbabwe",
     "freelance web developer South Africa",
+    "photographer Durban",
+    "videographer Durban",
+    "wedding photographer Durban",
+    "portrait photographer Durban",
+    "event photography Durban",
+    "content creator Durban",
+    "social media content creation",
   ],
   authors: [{ name: "Tafadzwa Chiripanyanga" }],
   creator: "Tafadzwa Chiripanyanga",
@@ -98,13 +104,16 @@ const jsonLd = {
         "Web development",
         "Backend and API development",
         "UI and UX engineering",
+        "Photography",
+        "Videography",
+        "Content creation and marketing",
       ],
     },
     {
       "@type": "Person",
       "@id": `${SITE_URL}/#person`,
       name: "Tafadzwa Chiripanyanga",
-      jobTitle: "Fullstack Developer",
+      jobTitle: "Fullstack Developer, Photographer and Videographer",
       url: SITE_URL,
       worksFor: { "@id": `${SITE_URL}/#business` },
       knowsAbout: [

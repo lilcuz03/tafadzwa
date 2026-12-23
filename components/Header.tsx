@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -46,9 +46,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
 
-  const navRef = useRef<HTMLElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
-  const pillRef = useRef<HTMLSpanElement>(null);
   const ctaRef = useRef<HTMLAnchorElement>(null);
   const lastY = useRef(0);
   const openRef = useRef(false);
@@ -89,37 +87,6 @@ export default function Header() {
       document.body.style.overflow = "";
     };
   }, [open]);
-
-  // The nav pill rests on the current page and follows the cursor on hover
-  const restPill = useCallback(() => {
-    const pill = pillRef.current;
-    if (!pill) return;
-    const active = navRef.current?.querySelector<HTMLAnchorElement>(
-      'a[aria-current="page"]',
-    );
-    if (!active) {
-      pill.style.opacity = "0";
-      return;
-    }
-    pill.style.opacity = "1";
-    pill.style.width = `${active.offsetWidth}px`;
-    pill.style.transform = `translateX(${active.offsetLeft}px)`;
-  }, []);
-
-  useEffect(() => {
-    restPill();
-    window.addEventListener("resize", restPill);
-    return () => window.removeEventListener("resize", restPill);
-  }, [pathname, restPill]);
-
-  const movePill = (e: React.SyntheticEvent<HTMLAnchorElement>) => {
-    const a = e.currentTarget;
-    const p = pillRef.current;
-    if (!p) return;
-    p.style.opacity = "1";
-    p.style.width = `${a.offsetWidth}px`;
-    p.style.transform = `translateX(${a.offsetLeft}px)`;
-  };
 
   const onCtaMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const el = ctaRef.current;
@@ -178,16 +145,9 @@ export default function Header() {
         </Link>
 
         <nav
-          ref={navRef}
           className={styles.nav}
           aria-label="Primary"
-          onMouseLeave={restPill}
         >
-          <span
-            ref={pillRef}
-            className={styles.pill}
-            aria-hidden="true"
-          />
           <ul>
             {LINKS.map((l, i) => (
               <li
@@ -197,9 +157,6 @@ export default function Header() {
                 <Link
                   href={l.href}
                   aria-current={isActive(l.href, pathname) ? "page" : undefined}
-                  onMouseEnter={movePill}
-                  onFocus={movePill}
-                  onBlur={restPill}
                 >
                   {l.label}
                 </Link>
